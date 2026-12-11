@@ -1,0 +1,86 @@
+{
+  "test1": {
+    "stdin": "1262030500 UA129100 TP579 FRA OPO\n1262030600 UA129100 LH1230 FRA DUB Passanger gave up a trip to Porto, the weather there is bad, -10 degrees, even -12 too cold for a vacation.\n1262030700 UA129100 LH1230 FRA LHR Flight to Dublin canceled.",
+    "argv": [
+      "-",
+      "-",
+      "-",
+      "-"
+    ],
+    "stdout": {
+      "pattern": "4294967284 UA129100 LH1230 FRA DUB too cold for a vacation.\n"
+    }
+  },
+  "test2": {
+    "stdin": "1262030463 UA120000 LO1521 DUB KRK\n1262040600 UA130002 LH1230 DUB FRA Passenger rebooked to Frankfurt, his wife is flying there. Her passenger id is UA120000 please seat the man together with his wife.",
+    "argv": [
+      "-",
+      "-",
+      "-",
+      "-"
+    ],
+    "stdout": {
+      "pattern": "1262040600 UA130002 LH1230 DUB FRA  Passenger rebooked to Frankfurt, his wife is flying there. Her passenger id is \n1262040600 UA120000 LH1230 DUB FRA please seat the man together with his wife.\n"
+    }
+  },
+  "test3": {
+    "stdin": "1262040700 UA140000 LH1230 DUB FRA Passenger's record got totally corrupted. According to the ticket it should be: UA112358 SK4086 DUB OSL It's a pity I don't have sufficient privileges to fix this.",
+    "argv": [
+      "-",
+      "-",
+      "-",
+      "-"
+    ],
+    "stdout": {
+      "pattern": "1262040700 UA140000 LH1230 DUB FRA  Passenger's record got totally corrupted. According to the ticket it should be:\n1262040700 UA112358 SK4086 DUB OSL  It's a pity I don't have sufficient privileges to fix this.\n"
+    }
+  },
+  "test4": {
+    "stdin": "1262040800 UA150000 LH1111 FRA OPO The flight to Lisbone was canceled. Passenger decided not to wait for the next flight, but to go to Porto.",
+    "argv": [
+      "-",
+      "-",
+      "-",
+      "-"
+    ],
+    "stdout": {
+      "pattern": "1262040800 UA150000 LH1111 FRA OPO flight, but to go to Porto.\n"
+    }
+  },
+  "test5": {
+    "stdin": "1262002831 UA129089 TP579 FRA OPO   Passengers missed first connecting flight, sent on next one",
+    "argv": [
+      "UA129089",
+      "TP579",
+      "FRA",
+      "OPO"
+    ],
+    "stdout": {
+      "pattern": "1262002831 UA129089 TP579 FRA OPO    Passengers missed first connecting flight, sent on next one\n"
+    }
+  },
+  "test6": {
+    "stdin": "1262002831 UA129089 TP579 FRA OPO   Passengers missed first connecting flight, sent on next one",
+    "argv": [
+      "UA129089",
+      "TP579",
+      "FRA",
+      "OP"
+    ],
+    "stdout": {
+      "pattern": ""
+    }
+  },
+  "test7": {
+    "stdin": "1262002831 UA129086 TP579 FRA OPO\n1262002831 UA129086 TP579 FRA OPO   Passengers missed first connecting flight, sent on next one",
+    "argv": [
+      "UA129086",
+      "TP579",
+      "FRA",
+      "OPO"
+    ],
+    "stdout": {
+      "pattern": "1262002831 UA129086 TP579 FRA OPO    Passengers missed first connecting flight, sent on next one\n"
+    }
+  }
+}

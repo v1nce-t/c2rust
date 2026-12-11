@@ -1,0 +1,166 @@
+{
+  "basic": {
+    "argv": [],
+    "stdin": "Der Hund jagt die Katze. Die Katze jagt die Maus, und die Maus? Die Maus rennt! Der Hund bellt, die Katze faucht, der Hund bellt wieder.\n",
+    "rc": 0,
+    "stdout": {
+      "pattern": "words: 26, unique: 11, truncated: 0, buckets: 16\n      6  die\n      3  der\n      3  hund\n      3  katze\n      3  maus\n      2  bellt\n      2  jagt\n      1  faucht\n      1  rennt\n      1  und\n"
+    },
+    "stderr": {
+      "pattern": ""
+    }
+  },
+  "top3_mit_hash": {
+    "argv": [
+      "-n",
+      "3",
+      "-x"
+    ],
+    "stdin": "Der Hund jagt die Katze. Die Katze jagt die Maus, und die Maus? Die Maus rennt! Der Hund bellt, die Katze faucht, der Hund bellt wieder.\n",
+    "rc": 0,
+    "stdout": {
+      "pattern": "words: 26, unique: 11, truncated: 0, buckets: 16\n      6  d86296d1  die\n      3  d1599170  der\n      3  72a001d4  hund\n"
+    },
+    "stderr": {
+      "pattern": ""
+    }
+  },
+  "alle_woerter_gemischt": {
+    "argv": [
+      "-x",
+      "-n",
+      "0"
+    ],
+    "stdin": "C99 und C11 sind Standards; c11 ersetzt C99 nicht ganz. RUST rust Rust 2024 2024 2021\n",
+    "rc": 0,
+    "stdout": {
+      "pattern": "words: 16, unique: 11, truncated: 0, buckets: 16\n      3  1d3fbde7  rust\n      2  422940b9  2024\n      2  41eb7a38  c11\n      2  39fef558  c99\n      1  45294572  2021\n      1  424d77d8  ersetzt\n      1  2951fe71  ganz\n      1  322e1e7d  nicht\n      1  14d25e8b  sind\n      1  30f451e1  standards\n      1  5ad4af9a  und\n"
+    },
+    "stderr": {
+      "pattern": ""
+    }
+  },
+  "leere_eingabe": {
+    "argv": [],
+    "stdin": "",
+    "rc": 0,
+    "stdout": {
+      "pattern": "words: 0, unique: 0, truncated: 0, buckets: 16\n"
+    },
+    "stderr": {
+      "pattern": ""
+    }
+  },
+  "utf8_umlaute": {
+    "argv": [
+      "-n",
+      "0"
+    ],
+    "stdin": "Größe größer GRÖSSE Straße strasse Maße\n",
+    "rc": 0,
+    "stdout": {
+      "pattern": "words: 11, unique: 7, truncated: 0, buckets: 16\n      3  e\n      3  gr\n      1  er\n      1  ma\n      1  sse\n      1  stra\n      1  strasse\n"
+    },
+    "stderr": {
+      "pattern": ""
+    }
+  },
+  "lange_woerter": {
+    "argv": [
+      "-n",
+      "0",
+      "-x"
+    ],
+    "stdin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa kurz BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB kurz\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+    "rc": 0,
+    "stdout": {
+      "pattern": "words: 5, unique: 3, truncated: 2, buckets: 16\n      2  d96f0f85  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n      2  bfe353f5  kurz\n      1  d237d5c5  bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n"
+    },
+    "stderr": {
+      "pattern": ""
+    }
+  },
+  "gross_rehash": {
+    "argv": [
+      "-n",
+      "5"
+    ],
+    "stdin": "wort010 wort277 wort123 wort081 wort000 wort112 wort002 wort299 wort152 wort072 wort385 wort002.\nwort242 wort002 wort109 wort022 wort040 wort006 wort000 wort007 wort001 wort004 wort251 wort003,\nwort003 wort113 wort025 wort182 wort005 wort093 wort022 wort029 wort204 wort043 wort000 wort004,\nwort003 wort022 wort009 wort240 wort000 wort035 wort184 wort000 wort002 wort050 wort003 wort128,\nwort001 wort089 wort323 wort000 wort003 wort049 wort000 wort001 wort179 wort330 wort000 wort032,\nwort020 wort007 wort003 wort002 wort000 wort107 wort000 wort115 wort300 wort043 wort092 wort052.\nwort387 wort007 wort159 wort000 wort001 wort184 wort002 wort002 wort079 wort018 wort002 wort001,\nwort001 wort007 wort000 wort139 wort009 wort100 wort012 wort368 wort138 wort176 wort134 wort028,\nwort005 wort001 wort329 wort016 wort006 wort166 wort197 wort027 wort002 wort001 wort001 wort371,\nwort009 wort029 wort083 wort031 wort026 wort000 wort027 wort085 wort004 wort104 wort008 wort037,\nwort065 wort000 wort029 wort000 wort077 wort000 wort008 wort005 wort000 wort013 wort021 wort097.\nwort066 wort186 wort000 wort001 wort331 wort001 wort010 wort000 wort287 wort306 wort072 wort289,\nwort003 wort000 wort002 wort058 wort071 wort271 wort192 wort392 wort010 wort077 wort003 wort199,\nwort000 wort055 wort003 wort037 wort002 wort060 wort068 wort002 wort014 wort043 wort158 wort157,\nwort034 wort121 wort010 wort117 wort002 wort011 wort007 wort000 wort000 wort268 wort004 wort003,\nwort322 wort035 wort348 wort303 wort039 wort060 wort002 wort001 wort000 wort010 wort206 wort001.\nwort000 wort028 wort038 wort027 wort270 wort000 wort009 wort002 wort284 wort145 wort042 wort209,\nwort126 wort001 wort079 wort000 wort057 wort001 wort001 wort257 wort000 wort186 wort395 wort000,\nwort033 wort104 wort002 wort208 wort021 wort019 wort000 wort003 wort295 wort009 wort041 wort016,\nwort078 wort001 wort333 wort012 wort224 wort005 wort011 wort187 wort003 wort000 wort037 wort000,\nwort001 wort003 wort000 wort000 wort000 wort013 wort060 wort289 wort008 wort010 wort000 wort003.\nwort001 wort207 wort120 wort029 wort336 wort003 wort028 wort027 wort003 wort008 wort001 wort219,\nwort004 wort125 wort001 wort005 wort262 wort013 wort004 wort195 wort000 wort024 wort002 wort001,\nwort168 wort002 wort000 wort020 wort017 wort040 wort267 wort005 wort085 wort000 wort015 wort004,\nwort200 wort017 wort148 wort103 wort344 wort006 wort000 wort029 wort390 wort012 wort364 wort012,\nwort025 wort023 wort356 wort265 wort001 wort366 wort019 wort019 wort339 wort394 wort013 wort079.\nwort191 wort005 wort000 wort003 wort000 wort188 wort000 wort084 wort024 wort048 wort000 wort334,\nwort132 wort003 wort023 wort046 wort139 wort034 wort094 wort048 wort182 wort001 wort021 wort006,\nwort003 wort105 wort000 wort001 wort028 wort007 wort074 wort263 wort005 wort054 wort001 wort107,\nwort372 wort024 wort083 wort000 wort015 wort013 wort078 wort020 wort081 wort007 wort163 wort037,\nwort005 wort008 wort000 wort309 wort001 wort008 wort140 wort061 wort000 wort000 wort123 wort005.\nwort002 wort014 wort002 wort214 wort002 wort034 wort082 wort114 wort002 wort004 wort042 wort001,\nwort398 wort000 wort001 wort054 wort000 wort062 wort358 wort295 wort061 wort014 wort177 wort178,\nwort266 wort009 wort000 wort000 wort012 wort367 wort027 wort000 wort020 wort032 wort004 wort000,\nwort000 wort027 wort016 wort004 wort095 wort001 wort000 wort005 wort010 wort196 wort017 wort018,\nwort000 wort022 wort007 wort021 wort091 wort001 wort337 wort000 wort376 wort000 wort004 wort099.\nwort000 wort000 wort091 wort257 wort001 wort254 wort002 wort052 wort383 wort244 wort002 wort279,\nwort014 wort202 wort001 wort001 wort003 wort001 wort023 wort036 wort020 wort099 wort017 wort040,\nwort001 wort019 wort001 wort000 wort036 wort010 wort015 wort056 wort035 wort092 wort000 wort002,\nwort017 wort000 wort014 wort145 wort147 wort005 wort003 wort024 wort032 wort007 wort176 wort009,\nwort008 wort000 wort019 wort225 wort060 wort000 wort336 wort020 wort088 wort110 wort249 wort000.\nwort005 wort000 wort101 wort001 wort230 wort361 wort004 wort015 wort001 wort003 wort012 wort085,\nwort014 wort008 wort236 wort000 wort022 wort009 wort049 wort179 wort003 wort128 wort036 wort074,\nwort047 wort020 wort356 wort049 wort351 wort016 wort242 wort069 wort014 wort342 wort218 wort000,\nwort002 wort029 wort059 wort092 wort009 wort000 wort007 wort001 wort001 wort102 wort005 wort255,\nwort006 wort018 wort026 wort030 wort283 wort000 wort201 wort000 wort017 wort002 wort083 wort000.\nwort027 wort203 wort021 wort103 wort206 wort029 wort181 wort018 wort012 wort001 wort004 wort338,\nwort276 wort374 wort003 wort000 wort025 wort004 wort001 wort365 wort253 wort015 wort006 wort141,\nwort106 wort031 wort304 wort020 wort001 wort002 wort006 wort001 wort000 wort051 wort031 wort223,\nwort305 wort259 wort001 wort053 wort319 wort001 wort133 wort036 wort000 wort004 wort054 wort000,\nwort258 wort017 wort092 wort001 wort107 wort000 wort051 wort109 wort108 wort004 wort098 wort173.\nwort020 wort129 wort028 wort075 wort008 wort047 wort075 wort001 wort048 wort026 wort150 wort000,\nwort000 wort027 wort023 wort010 wort007 wort016 wort041 wort022 wort389 wort061 wort004 wort174,\nwort082 wort007 wort006 wort367 wort000 wort006 wort319 wort037 wort210 wort019 wort115 wort001,\nwort011 wort027 wort000 wort000 wort001 wort049 wort091 wort024 wort153 wort332 wort002 wort021,\nwort004 wort002 wort212 wort032 wort039 wort131 wort034 wort345 wort000 wort363 wort350 wort120.\nwort004 wort000 wort121 wort291 wort079 wort031 wort000 wort058 wort036 wort260 wort000 wort188,\nwort001 wort390 wort009 wort002 wort002 wort000 wort153 wort017 wort000 wort340 wort002 wort007,\nwort010 wort194 wort040 wort000 wort285 wort048 wort004 wort108 wort000 wort314 wort018 wort114,\nwort045 wort042 wort024 wort199 wort000 wort001 wort001 wort008 wort005 wort001 wort334 wort003,\nwort352 wort000 wort001 wort051 wort101 wort022 wort003 wort065 wort075 wort288 wort272 wort224.\nwort396 wort021 wort347 wort005 wort004 wort120 wort046 wort023 wort082 wort003 wort000 wort001,\nwort026 wort000 wort032 wort020 wort005 wort035 wort001 wort000 wort314 wort039 wort037 wort353,\nwort139 wort184 wort000 wort384 wort079 wort003 wort002 wort172 wort008 wort231 wort127 wort018,\nwort000 wort002 wort010 wort022 wort000 wort019 wort008 wort001 wort002 wort000 wort256 wort045,\nwort048 wort000 wort178 wort001 wort002 wort009 wort111 wort320 wort004 wort010 wort130 wort008.\nwort000 wort001 wort046 wort001 wort006 wort028 wort007 wort384 wort010 wort007 wort000 wort011,\nwort000 wort004 wort301 wort043 wort249 wort018 wort006 wort171 wort342 wort000 wort380 wort345,\nwort009 wort012 wort002 wort000 wort013 wort000 wort008 wort000 wort285 wort005 wort290 wort030,\nwort026 wort000 wort032 wort003 wort042 wort074 wort077 wort180 wort197 wort012 wort011 wort026,\nwort306 wort337 wort001 wort008 wort123 wort025 wort000 wort007 wort045 wort006 wort001 wort006.\nwort269 wort086 wort022 wort001 wort012 wort019 wort040 wort000 wort154 wort099 wort117 wort326,\nwort045 wort056 wort130 wort124 wort072 wort016 wort007 wort066 wort068 wort070 wort004 wort002,\nwort014 wort009 wort022 wort105 wort009 wort252 wort000 wort001 wort037 wort008 wort001 wort002,\nwort001 wort125 wort162 wort000 wort001 wort245 wort229 wort274 wort000 wort003 wort138 wort052,\nwort350 wort012 wort096 wort243 wort003 wort169 wort068 wort360 wort000 wort189 wort025 wort005.\nwort005 wort001 wort001 wort003 wort034 wort006 wort098 wort061 wort149 wort013 wort044 wort207,\nwort005 wort000 wort228 wort035 wort020 wort196 wort378 wort343 wort000 wort003 wort035 wort223,\nwort057 wort066 wort036 wort002 wort003 wort029 wort000 wort009 wort212 wort000 wort014 wort000,\nwort000 wort000 wort302 wort003 wort173 wort001 wort007 wort007 wort248 wort063 wort003 wort049,\nwort059 wort084 wort175 wort000 wort397 wort007 wort020 wort161 wort379 wort002 wort033 wort001.\nwort011 wort000 wort000 wort371 wort005 wort003 wort001 wort031 wort001 wort005 wort000 wort008,\nwort178 wort000 wort002 wort048 wort256 wort001 wort001 wort086 wort000 wort089 wort167 wort001,\nwort038 wort195 wort034 wort000 wort042 wort001 wort114 wort052 wort001 wort050 wort375 wort005,\nwort004 wort182 wort000 wort095 wort002 wort116 wort002 wort001 wort000 wort000 wort219 wort009,\nwort000 wort043 wort003 wort127 wort016 wort000 wort231 wort170 wort097 wort240 wort083 wort020.\nwort344 wort185 wort053 wort069 wort000 wort008 wort010 wort002 wort175 wort331 wort093 wort099,\nwort055 wort013 wort046 wort001 wort003 wort045 wort003 wort000 wort317 wort000 wort086 wort005,\nwort001 wort039 wort391 wort000 wort020 wort160 wort029 wort246 wort198 wort007 wort137 wort007,\nwort094 wort026 wort102 wort000 wort045 wort307 wort001 wort000 wort004 wort097 wort103 wort001,\nwort368 wort030 wort003 wort076 wort232 wort194 wort149 wort001 wort381 wort001 wort004 wort001.\nwort003 wort016 wort047 wort027 wort076 wort000 wort085 wort054 wort008 wort058 wort002 wort016,\nwort058 wort010 wort359 wort033 wort244 wort144 wort060 wort102 wort000 wort282 wort002 wort216,\nwort014 wort222 wort113 wort000 wort023 wort006 wort302 wort000 wort323 wort000 wort021 wort003,\nwort255 wort013 wort172 wort003 wort024 wort002 wort000 wort000 wort011 wort084 wort062 wort001,\nwort186 wort000 wort142 wort018 wort002 wort022 wort002 wort004 wort003 wort050 wort183 wort003.\nwort000 wort007 wort011 wort112 wort073 wort001 wort030 wort000 wort387 wort000 wort002 wort000,\nwort005 wort000 wort377 wort006 wort286 wort002 wort000 wort343 wort005 wort000 wort021 wort140,\nwort034 wort006 wort032 wort000 wort001 wort090 wort000 wort000 wort327 wort055 wort372 wort076,\nwort015 wort016 wort000 wort033 wort002 wort013 wort389 wort000 wort004 wort000 wort324 wort205,\nwort197 wort005 wort116 wort214 wort025 wort073 wort000 wort028 wort000 wort000 wort001 wort001.\nwort000 wort090 wort023 wort021 wort002 wort002 wort279 wort007 wort014 wort013 wort007 wort292,\nwort000 wort065 wort019 wort068 wort002 wort241 wort037 wort007 wort353 wort010 wort067 wort022,\nwort000 wort004 wort074 wort362 wort360 wort000 wort064 wort070 wort003 wort049 wort015 wort004,\nwort003 wort009 wort004 wort009 wort084 wort000 wort036 wort230 wort004 wort294 wort028 wort200,\nwort193 wort009 wort073 wort275 wort007 wort041 wort000 wort030 wort018 wort273 wort012 wort000.\nwort026 wort001 wort001 wort122 wort112 wort144 wort380 wort000 wort000 wort052 wort003 wort001,\nwort000 wort002 wort007 wort099 wort010 wort001 wort000 wort019 wort049 wort000 wort119 wort001,\nwort171 wort004 wort059 wort171 wort115 wort069 wort100 wort132 wort000 wort192 wort012 wort015,\nwort000 wort020 wort000 wort011 wort162 wort270 wort002 wort003 wort309 wort002 wort179 wort004,\nwort003 wort017 wort018 wort131 wort000 wort018 wort287 wort052 wort346 wort033 wort137 wort067.\nwort000 wort002 wort163 wort030 wort157 wort000 wort315 wort386 wort011 wort000 wort269 wort014,\nwort012 wort012 wort009 wort004 wort001 wort166 wort001 wort062 wort023 wort071 wort002 wort087,\nwort001 wort006 wort185 wort024 wort321 wort051 wort010 wort000 wort153 wort002 wort011 wort077,\nwort109 wort126 wort326 wort002 wort047 wort022 wort070 wort064 wort027 wort009 wort010 wort077,\nwort201 wort044 wort003 wort000 wort347 wort056 wort000 wort135 wort000 wort005 wort000 wort003.\nwort157 wort015 wort293 wort004 wort002 wort000 wort085 wort252 wort005 wort002 wort136 wort090,\nwort113 wort004 wort001 wort008 wort014 wort114 wort250 wort363 wort381 wort221 wort006 wort024,\nwort159 wort226 wort170 wort026 wort193 wort093 wort067 wort013 wort012 wort001 wort045 wort000,\nwort089 wort011 wort048 wort000 wort000 wort024 wort006 wort283 wort017 wort227 wort003 wort311,\nwort118 wort000 wort014 wort352 wort141 wort007 wort015 wort000 wort311 wort332 wort006 wort005.\nwort093 wort254 wort007 wort003 wort222 wort005 wort393 wort067 wort176 wort359 wort000 wort000,\nwort001 wort394 wort220 wort002 wort110 wort001 wort002 wort000 wort233 wort071 wort288 wort000,\nwort000 wort089 wort228 wort000 wort365 wort001 wort271 wort011 wort000 wort070 wort001 wort341,\nwort373 wort221 wort229 wort041 wort092 wort009 wort000 wort001 wort002 wort000 wort000 wort369,\nwort142 wort014 wort001 wort015 wort145 wort220 wort000 wort000 wort051 wort160 wort000 wort038.\nwort108 wort078 wort003 wort033 wort000 wort003 wort001 wort004 wort209 wort294 wort096 wort034,\nwort000 wort001 wort376 wort012 wort049 wort000 wort015 wort147 wort043 wort021 wort023 wort050,\nwort362 wort150 wort018 wort023 wort016 wort003 wort081 wort095 wort000 wort008 wort148 wort000,\nwort123 wort241 wort002 wort000 wort000 wort238 wort000 wort101 wort014 wort034 wort019 wort005,\nwort013 wort000 wort055 wort001 wort011 wort002 wort009 wort012 wort112 wort005 wort164 wort216.\nwort355 wort003 wort013 wort046 wort010 wort233 wort069 wort076 wort106 wort003 wort063 wort000,\nwort008 wort080 wort111 wort003 wort080 wort029 wort185 wort003 wort081 wort307 wort016 wort001,\nwort024 wort000 wort000 wort075 wort078 wort297 wort052 wort030 wort310 wort001 wort000 wort001,\nwort006 wort038 wort003 wort008 wort029 wort000 wort162 wort000 wort054 wort024 wort357 wort281,\nwort000 wort000 wort022 wort003 wort010 wort000 wort292 wort029 wort002 wort135 wort014 wort173.\nwort000 wort235 wort245 wort104 wort015 wort026 wort021 wort025 wort017 wort001 wort160 wort000,\nwort013 wort001 wort110 wort261 wort011 wort001 wort057 wort047 wort001 wort006 wort023 wort011,\nwort159 wort058 wort028 wort318 wort238 wort000 wort001 wort003 wort015 wort000 wort155 wort188,\nwort002 wort009 wort002 wort177 wort003 wort087 wort000 wort006 wort370 wort001 wort002 wort364,\nwort071 wort018 wort105 wort013 wort002 wort010 wort002 wort004 wort000 wort000 wort008 wort016.\nwort058 wort391 wort032 wort000 wort016 wort129 wort005 wort001 wort013 wort097 wort001 wort000,\nwort010 wort006 wort001 wort017 wort012 wort003 wort011 wort000 wort068 wort088 wort000 wort076,\nwort017 wort095 wort064 wort181 wort001 wort158 wort004 wort003 wort094 wort001 wort000 wort030,\nwort002 wort000 wort080 wort002 wort018 wort000 wort004 wort373 wort098 wort013 wort063 wort000,\nwort004 wort000 wort299 wort001 wort001 wort017 wort298 wort001 wort000 wort012 wort000 wort008.\nwort155 wort025 wort020 wort013 wort002 wort177 wort191 wort042 wort016 wort040 wort002 wort040,\nwort073 wort014 wort318 wort018 wort300 wort002 wort226 wort028 wort005 wort000 wort000 wort126,\nwort004 wort000 wort021 wort000 wort053 wort007 wort000 wort004 wort039 wort127 wort044 wort002,\nwort010 wort210 wort000 wort063 wort064 wort328 wort014 wort050 wort030 wort015 wort003 wort003,\nwort033 wort054 wort264 wort023 wort147 wort000 wort004 wort027 wort041 wort080 wort103 wort009.\nwort096 wort018 wort280 wort061 wort002 wort187 wort003 wort203 wort068 wort008 wort002 wort002,\nwort006 wort008 wort397 wort000 wort043 wort158 wort015 wort010 wort070 wort037 wort088 wort312,\nwort082 wort000 wort034 wort001 wort006 wort080 wort002 wort004 wort041 wort029 wort062 wort001,\nwort000 wort043 wort000 wort046 wort024 wort006 wort011 wort000 wort169 wort000 wort056 wort005,\nwort001 wort005 wort102 wort037 wort004 wort001 wort019 wort006 wort001 wort020 wort354 wort000.\nwort087 wort106 wort260 wort005 wort247 wort151 wort038 wort078 wort000 wort003 wort104 wort000,\nwort008 wort215 wort000 wort105 wort001 wort156 wort011 wort013 wort000 wort399 wort006 wort018,\nwort046 wort004 wort001 wort058 wort000 wort144 wort151 wort001 wort133 wort366 wort067 wort079,\nwort152 wort025 wort012 wort003 wort146 wort000 wort128 wort004 wort005 wort008 wort325 wort015,\nwort315 wort035 wort007 wort043 wort003 wort027 wort310 wort002 wort001 wort247 wort303 wort094.\nwort000 wort398 wort025 wort033 wort003 wort063 wort183 wort001 wort006 wort018 wort004 wort002,\nwort000 wort237 wort000 wort161 wort002 wort002 wort235 wort168 wort161 wort093 wort006 wort281,\nwort013 wort119 wort010 wort000 wort001 wort055 wort004 wort014 wort007 wort243 wort000 wort025,\nwort026 wort000 wort082 wort001 wort035 wort130 wort190 wort000 wort065 wort325 wort009 wort042,\nwort037 wort016 wort069 wort265 wort369 wort000 wort001 wort011 wort002 wort022 wort004 wort048.\nwort000 wort011 wort122 wort154 wort006 wort355 wort006 wort001 wort063 wort003 wort122 wort002,\nwort017 wort005 wort000 wort354 wort001 wort056 wort009 wort193 wort024 wort011 wort002 wort030,\nwort000 wort392 wort000 wort000 wort035 wort001 wort053 wort000 wort014 wort001 wort215 wort000,\nwort348 wort001 wort277 wort032 wort098 wort010 wort012 wort346 wort128 wort284 wort057 wort001,\nwort017 wort000 wort005 wort165 wort019 wort001 wort019 wort010 wort005 wort000 wort010 wort062.\nwort211 wort034 wort000 wort002 wort000 wort002 wort005 wort002 wort000 wort217 wort349 wort004,\nwort001 wort000 wort187 wort041 wort011 wort047 wort051 wort135 wort005 wort036 wort001 wort333,\nwort000 wort166 wort002 wort002 wort000 wort000 wort076 wort031 wort000 wort001 wort066 wort006,\nwort000 wort003 wort017 wort046 wort067 wort061 wort009 wort000 wort001 wort237 wort120 wort010,\nwort000 wort000 wort008 wort001 wort000 wort011 wort192 wort021 wort005 wort010 wort003 wort001.\nwort009 wort008 wort071 wort004 wort273 wort003 wort001 wort395 wort003 wort001 wort005 wort330,\nwort012 wort008 wort324 wort019 wort015 wort040 wort378 wort163 wort023 wort012 wort006 wort130,\nwort004 wort010 wort000 wort000 wort050 wort075 wort065 wort005 wort211 wort194 wort006 wort308,\nwort003 wort096 wort000 wort008 wort009 wort017 wort007 wort019 wort004 wort073 wort148 wort014,\nwort156 wort000 wort016 wort125 wort150 wort006 wort051 wort009 wort000 wort006 wort014 wort008.\nwort044 wort142 wort070 wort008 wort100 wort002 wort044 wort317 wort056 wort021 wort043 wort001,\nwort075 wort136 wort000 wort017 wort227 wort000 wort023 wort341 wort111 wort018 wort000 wort297,\nwort011 wort001 wort006 wort000 wort003 wort030 wort024 wort012 wort000 wort190 wort012 wort002,\nwort328 wort002 wort022 wort007 wort165 wort004 wort001 wort064 wort001 wort234 wort002 wort000,\nwort003 wort146 wort000 wort000 wort225 wort005 wort019 wort000 wort316 wort313 wort062 wort239.\nwort006 wort038 wort385 wort126 wort016 wort015 wort053 wort004 wort015 wort169 wort007 wort152,\nwort003 wort057 wort001 wort041 wort000 wort000 wort029 wort000 wort358 wort198 wort060 wort304,\nwort032 wort016 wort028 wort000 wort262 wort044 wort008 wort339 wort074 wort004 wort125 wort117,\nwort038 wort028 wort011 wort019 wort000 wort066 wort025 wort000 wort028 wort038 wort004 wort000,\nwort036 wort059 wort121 wort015 wort033 wort036 wort000 wort004 wort002 wort026 wort005 wort002.\nwort361 wort000 wort119 wort013 wort016 wort008 wort005 wort009 wort000 wort046 wort008 wort005,\nwort071 wort100 wort008 wort006 wort007 wort051 wort065 wort002 wort049 wort167 wort040 wort086,\nwort047 wort013 wort140 wort248 wort059 wort001 wort054 wort001 wort006 wort138 wort250 wort059,\nwort097 wort002 wort004 wort040 wort001 wort000 wort002 wort006 wort031 wort078 wort026 wort003,\nwort036 wort054 wort000 wort305 wort357 wort000 wort000 wort002 wort003 wort296 wort012 wort005.\nwort264 wort016 wort095 wort009 wort000 wort002 wort064 wort091 wort261 wort047 wort205 wort059,\nwort014 wort198 wort196 wort009 wort011 wort000 wort127 wort033 wort011 wort154 wort002 wort259,\nwort038 wort003 wort001 wort134 wort010 wort032 wort014 wort034 wort012 wort088 wort011 wort001,\nwort013 wort015 wort000 wort042 wort021 wort003 wort117 wort098 wort000 wort044 wort000 wort007,\nwort003 wort164 wort027 wort001 wort091 wort045 wort335 wort018 wort044 wort001 wort000 wort239.\nwort170 wort322 wort007 wort217 wort000 wort015 wort272 wort031 wort090 wort019 wort009 wort370,\nwort009 wort015 wort031 wort003 wort000 wort004 wort005 wort011 wort018 wort056 wort003 wort004,\nwort062 wort000 wort026 wort001 wort002 wort327 wort006 wort035 wort015 wort002 wort000 wort035,\nwort002 wort002 wort005 wort002 wort263 wort141 wort019 wort001 wort006 wort004 wort020 wort000,\nwort022 wort012 wort000 wort001 wort042 wort002 wort132 wort172 wort023 wort000 wort124 wort002.\nwort268 wort312 wort000 wort143 wort041 wort131 wort047 wort316 wort007 wort001 wort016 wort000,\nwort000 wort008 wort278 wort000 wort000 wort006 wort313 wort087 wort007 wort003 wort017 wort004,\nwort204 wort009 wort008 wort382 wort329 wort001 wort001 wort377 wort001 wort001 wort011 wort134,\nwort000 wort107 wort218 wort011 wort122 wort298 wort002 wort009 wort023 wort006 wort000 wort018,\nwort001 wort290 wort087 wort004 wort116 wort000 wort001 wort146 wort055 wort000 wort000 wort236.\nwort055 wort011 wort001 wort030 wort007 wort005 wort013 wort003 wort007 wort013 wort101 wort149,\nwort340 wort038 wort000 wort234 wort000 wort189 wort167 wort006 wort155 wort001 wort032 wort005,\nwort000 wort189 wort000 wort003 wort000 wort089 wort000 wort002 wort110 wort084 wort066 wort174,\nwort000 wort000 wort013 wort000 wort121 wort168 wort000 wort004 wort010 wort003 wort002 wort073,\nwort136 wort039 wort009 wort053 wort007 wort028 wort000 wort025 wort002 wort000 wort031 wort004.\nwort069 wort072 wort033 wort002 wort005 wort000 wort000 wort119 wort000 wort001 wort129 wort048,\nwort000 wort006 wort057 wort286 wort003 wort393 wort001 wort050 wort375 wort280 wort003 wort006,\nwort001 wort017 wort032 wort000 wort001 wort000 wort060 wort035 wort039 wort019 wort042 wort000,\nwort000 wort003 wort033 wort064 wort006 wort063 wort164 wort156 wort001 wort301 wort004 wort072,\nwort009 wort005 wort094 wort291 wort015 wort000 wort000 wort005 wort000 wort258 wort000 wort000.\nwort386 wort180 wort005 wort133 wort180 wort000 wort016 wort000 wort005 wort006 wort001 wort052,\nwort096 wort045 wort024 wort388 wort031 wort012 wort003 wort118 wort004 wort039 wort208 wort106,\nwort007 wort002 wort129 wort065 wort001 wort001 wort111 wort000 wort072 wort000 wort374 wort349,\nwort006 wort000 wort005 wort012 wort021 wort001 wort000 wort074 wort014 wort195 wort000 wort109,\nwort118 wort002 wort024 wort335 wort388 wort213 wort321 wort274 wort011 wort246 wort001 wort088.\nwort002 wort083 wort007 wort000 wort053 wort002 wort044 wort010 wort399 wort383 wort278 wort007,\nwort116 wort001 wort000 wort132 wort006 wort108 wort061 wort190 wort026 wort027 wort000 wort191,\nwort039 wort002 wort251 wort002 wort001 wort000 wort000 wort077 wort090 wort001 wort004 wort021,\nwort031 wort174 wort041 wort175 wort007 wort118 wort143 wort006 wort396 wort007 wort001 wort055,\nwort282 wort030 wort081 wort308 wort004 wort013 wort151 wort004 wort000 wort008 wort031 wort013.\nwort000 wort005 wort000 wort014 wort004 wort137 wort276 wort008 wort025 wort057 wort002 wort006,\nwort113 wort002 wort266 wort213 wort000 wort293 wort007 wort338 wort004 wort020 wort023 wort002,\nwort022 wort267 wort053 wort382 wort379 wort001 wort005 wort000 wort010 wort005 wort320 wort000,\nwort000 wort003 wort165 wort021 wort232 wort253 wort010 wort131 wort000 wort025 wort001 wort115,\nwort056 wort000 wort007 wort202 wort017 wort020 wort000 wort025 wort000 wort001 wort016 wort004.\nwort002 wort008 wort017 wort039 wort002 wort000 wort009 wort181 wort050 wort004 wort038 wort124,\nwort296 wort003 wort143 wort000 wort199 wort086 wort005 wort004 wort000 wort000 wort000 wort039,\nwort183 wort000 wort124 wort351 wort001 wort001 wort004 wort006 wort008 wort000 wort001 wort275,\n",
+    "rc": 0,
+    "stdout": {
+      "pattern": "words: 2868, unique: 400, truncated: 0, buckets: 1024\n    401  wort000\n    201  wort001\n    134  wort002\n    101  wort003\n     81  wort004\n"
+    },
+    "stderr": {
+      "pattern": ""
+    }
+  },
+  "arg_ungueltig": {
+    "argv": [
+      "-n",
+      "abc"
+    ],
+    "stdin": "Der Hund jagt die Katze. Die Katze jagt die Maus, und die Maus? Die Maus rennt! Der Hund bellt, die Katze faucht, der Hund bellt wieder.\n",
+    "rc": 2,
+    "stdout": {
+      "pattern": ""
+    },
+    "stderr": {
+      "pattern": "usage: wordfreq [-n N] [-x] < input\n"
+    }
+  },
+  "arg_negativ": {
+    "argv": [
+      "-n",
+      "-1"
+    ],
+    "stdin": "Der Hund jagt die Katze. Die Katze jagt die Maus, und die Maus? Die Maus rennt! Der Hund bellt, die Katze faucht, der Hund bellt wieder.\n",
+    "rc": 2,
+    "stdout": {
+      "pattern": ""
+    },
+    "stderr": {
+      "pattern": "usage: wordfreq [-n N] [-x] < input\n"
+    }
+  },
+  "arg_fehlt": {
+    "argv": [
+      "-n"
+    ],
+    "stdin": "Der Hund jagt die Katze. Die Katze jagt die Maus, und die Maus? Die Maus rennt! Der Hund bellt, die Katze faucht, der Hund bellt wieder.\n",
+    "rc": 2,
+    "stdout": {
+      "pattern": ""
+    },
+    "stderr": {
+      "pattern": "usage: wordfreq [-n N] [-x] < input\n"
+    }
+  },
+  "arg_leerer_string": {
+    "argv": [
+      "-n",
+      ""
+    ],
+    "stdin": "Der Hund jagt die Katze. Die Katze jagt die Maus, und die Maus? Die Maus rennt! Der Hund bellt, die Katze faucht, der Hund bellt wieder.\n",
+    "rc": 0,
+    "stdout": {
+      "pattern": "words: 26, unique: 11, truncated: 0, buckets: 16\n      6  die\n      3  der\n      3  hund\n      3  katze\n      3  maus\n      2  bellt\n      2  jagt\n      1  faucht\n      1  rennt\n      1  und\n      1  wieder\n"
+    },
+    "stderr": {
+      "pattern": ""
+    }
+  },
+  "arg_leerzeichen_plus": {
+    "argv": [
+      "-n",
+      " +2"
+    ],
+    "stdin": "Der Hund jagt die Katze. Die Katze jagt die Maus, und die Maus? Die Maus rennt! Der Hund bellt, die Katze faucht, der Hund bellt wieder.\n",
+    "rc": 0,
+    "stdout": {
+      "pattern": "words: 26, unique: 11, truncated: 0, buckets: 16\n      6  die\n      3  der\n"
+    },
+    "stderr": {
+      "pattern": ""
+    }
+  }
+}
