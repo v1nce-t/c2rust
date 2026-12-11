@@ -48,11 +48,5 @@ Each Result is trimmed of comments by the model if there are any. Then the resul
 
 ### Test Results:
 
-wordfreq.c:
-
-wordfreq_neutral.c
-
-wordfreq_no_comments.c
-
-luggage.c:
+only qwen4-35b-a3b managed one successfull translation. for more details check overview.csv.
 
