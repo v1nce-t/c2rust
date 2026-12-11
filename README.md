@@ -35,6 +35,11 @@ wordfreq-Test:
 luggage.c-Test:
 1. luggage.c from DARPA-TRACTOR-Korpus with MIT license is commonly used for this sort of experiment. So each model gets to try it.
 
+### Compilation:
+
+C Code was compiled via ```gcc -std=c11 -02 -Wall -Wextra wordfreq.c -o wordfreq_c```
+
+Rust Code was compiled via ```rustc --edition 2024 wordfreq-qwen4.rs -o wordfreq-qwen4-debug``` and ```rustc --edition 2024 -O wordfreq-qwen4.rs -o wordfreq-qwen4-release```
 
 ### Evaluation:
 
