@@ -27,11 +27,11 @@ Test Run (wordfreq.c):
 - Each Model is started via ```ollama run <Modelname> --verbose``` and without warmup and fresh context is given the same Task: Translate the following C code to Rust: <Content of C-file> 
 
 *wordfreq-Test:*
-1. wordfreq.c is written by Opus5.5 for this specific purpose and was given to each model with the task to translate it to Rust.
-2. wordfreq_neutral.c has comments but no mention of possible hurdles and the translation to Rust.
+1. [wordfreq.c](test-src/wordfreq_c) is written by Opus5.5 for this specific purpose and was given to each model with the task to translate it to Rust.
+2. [wordfreq_neutral.c](test-src/wordfreq_neutral.c) has comments but no mention of possible hurdles and the translation to Rust.
 
 *luggage.c-Test:*
-1. luggage.c from DARPA-TRACTOR-Korpus with MIT license is commonly used for this sort of experiment. So each model gets to try it.
+1. [luggage.c](test-src/luggage.c) from DARPA-TRACTOR-Korpus with MIT license is commonly used for this sort of experiment. So each model gets to try it.
 
 ## Compilation:
 
@@ -44,5 +44,5 @@ A finished translation is followed by the attempt to compile the Rust code. If t
 
 ### Test Results:
 
-only qwen4-35b-a3b managed a successfull translation. for more details check overview.csv.
+only qwen4-35b-a3b managed a successfull translation. for more details check [overview.csv](overview.csv).
 
