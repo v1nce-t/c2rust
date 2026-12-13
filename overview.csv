@@ -1,29 +1,19 @@
-Model,Size,C,Rust,tokens: amount,duration: s,prefill: tok/s,decode: tok/s,Compilation,Run
-Qwen4-35b-A3b,56 GB,luggage.c,luggage-qwen4.rs,12888,261,249.5,50.39,no,no
-,,wordfreq.c,wordfreq-qwen4.rs,18395,364,778.19,47.12,yes,12 of 12
-,,wordfreq_neutral.c,wordfreq-neutral-qwen4.rs,10004,214,637.01,47.67,no,no
-,,wordfreq_no_comments.c,,,,,,,
-LFM3-1.7b,3.5 GB,luggage.c,,,,,,,
-,,wordfreq.c,wordfreq-lfm3.rs,30191,287,11918.75,105.3,no,no
-,,wordfreq_neutral.c,,,,,,,
-,,wordfreq_no_comments.c,,,,,,,
-Bonsai-27b,4.4 GB,luggage.c,,,,,,,
-,,wordfreq.c,wordfreq-bonsai-27b.rs,11582,171,1348.05,68.69,no,no
-,,wordfreq_neutral.c,,,,,,,
-,,wordfreq_no_comments.c,,,,,,,
-rust-coder-9b,5.4 GB,luggage.c,luggage-rust-coder.rs,2263,30,1622.57,78.19,no,no
-,,wordfreq.c,wordfreq-rust-coder.rs,6628,86,2793.58,77.22,no,no
-,,wordfreq_neutral.c,,,,,,,
-,,wordfreq_no_comments.c,,,,,,,
-qwen2.5-coder-1.5b,1.1 GB,luggage.c,,,,,,,
-,,wordfreq.c,wordfreq-qwen2.5-coder-1.5b.rs,1122,5,6486.77,253.45,no,no
-,,wordfreq_neutral.c,,,,,,,
-,,wordfreq_no_comments.c,,,,,,,
-ornith1.5-9b,8.5 GB,luggage.c,luggage-ornith1.5.rs,64371,1184,1937.88,54.42,no,no
-,,wordfreq.c,exeeded time limit,,,,,,
-,,wordfreq_neutral.c,,,,,,,
-,,wordfreq_no_comments.c,,,,,,,
-inkling2-mini (no run at all),11.4 GB,luggage.c,,,,,,,
-,,wordfreq.c,,,,,,,
-,,wordfreq_neutral.c,,,,,,,
-,,wordfreq_no_comments.c,,,,,,,
+model,size,c,rust,decode-tokens: amount,duration: s,prefill: tok/s,decode: tok/s,compilation:,run:,errors:
+qwen4-35b-a3b,56 gb,luggage.c,luggage-qwen4.rs,12888,261,249.5,50.39,no,no,
+,,wordfreq.c,wordfreq-qwen4.rs,18395,364,778.19,47.12,yes,12 of 12,
+,,wordfreq_neutral.c,wordfreq-neutral-qwen4.rs,10004,214,637.01,47.67,no,no,
+lfm3-1.7b,3.5 gb,luggage.c,luggage-lfm3.rs,28936,274,4678.02,105.7,no,no,
+,,wordfreq.c,wordfreq-lfm3.rs,30191,287,11918.75,105.3,no,no,
+,,wordfreq_neutral.c,wordfreq-neutral-lfm3.rs,24446,232,11581.16,105.4,no,no,
+bonsai-27b,4.4 gb,luggage.c,luggage-bonsai-27b.rs,11144,164,1193.8,68.13,no,no,
+,,wordfreq.c,wordfreq-bonsai-27b.rs,11582,171,1348.05,68.69,no,no,
+,,wordfreq_neutral.c,wordfreq-neutral-bonsai-27b.rs,12740,192,1305.81,66.73,no,no,
+rust-coder-9b,5.4 gb,luggage.c,luggage-rust-coder.rs,2263,30,1622.57,78.19,no,no,
+,,wordfreq.c,wordfreq-rust-coder.rs,6628,86,2793.58,77.22,no,no,
+,,wordfreq_neutral.c,wordfreq-neutral-rust-coder.rs,6262,83,2677.62,76.48,no,no,
+qwen2.5-coder-1.5b,1.1 gb,luggage.c,luggage-qwen2-5.rs,1078,4,14667.93,279.51,no,no,
+,,wordfreq.c,wordfreq-qwen2-5.rs,1122,5,6486.77,253.45,no,no,
+,,wordfreq_neutral.c,wordfreq-qwen2-5.rs,1781,7,7528.75,267.46,no,no,
+ornith1.5-9b,8.5 gb,luggage.c,luggage-ornith1.5.rs,64371,1184,1937.88,54.42,no,no,
+,,wordfreq.c,exeeded time limit,,,,,,,
+,,wordfreq_neutral.c,exeeded time limit,,,,,,,

@@ -1,6 +1,6 @@
 # c2Rust
 
-Using local LLMs to translate C to Rust.
+Using local LLMs to translate C to Rust. Zero-shot (no examples provided to the model). Single-try per translation, compile errors are not fed back to the model.
 
 ## Models tested:
 
@@ -24,10 +24,10 @@ Model Details:
 Models were run with reccomended inference parameters at differing quants. See the Model description.
 
 Test Run (wordfreq.c):
-Each Model is started via ```ollama run <Modelname> --verbose``` and without warmup and fresh context is given the same Task: Translate the following C code to Rust: <Content of C-file> 
+- Each Model is started via ```ollama run <Modelname> --verbose``` and without warmup and fresh context is given the same Task: Translate the following C code to Rust: <Content of C-file> 
 
 *wordfreq-Test:*
-1. wordfreq.c written by Opus5.5 for this specific purpose was given to each model with the task to translate it to Rust.
+1. wordfreq.c is written by Opus5.5 for this specific purpose and was given to each model with the task to translate it to Rust.
 2. wordfreq_neutral.c has comments but no mention of possible hurdles and the translation to Rust.
 
 *luggage.c-Test:*
@@ -35,16 +35,14 @@ Each Model is started via ```ollama run <Modelname> --verbose``` and without war
 
 ## Compilation:
 
-C Code was compiled via ```gcc -std=c11 -02 -Wall -Wextra wordfreq.c -o wordfreq_c```
-
 Rust Code was compiled via ```rustc --edition 2024 wordfreq-qwen4.rs -o wordfreq-qwen4-debug``` and ```rustc --edition 2024 -O wordfreq-qwen4.rs -o wordfreq-qwen4-release```
 
 ## Evaluation:
 
-Each Result is trimmed of comments by the model if there are any. Then the result is compiled. If compilation was successfull the result is ran against the benchmark.
+A finished translation is followed by the attempt to compile the Rust code. If there are errors they are logged. Else the resulting machine code is evaluated by checkVectors.py (created by Opus5.5) to verify the same result as the C based machine code.
 
 
 ### Test Results:
 
-only qwen4-35b-a3b managed one successfull translation. for more details check overview.csv.
+only qwen4-35b-a3b managed a successfull translation. for more details check overview.csv.
 
