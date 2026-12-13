@@ -36,7 +36,7 @@ error: invalid suffix `u` for number literal
 
 error: aborting due to 3 previous errors; 1 warning emitted
 
-vince@rechenknecht:~/projects/c2rust/results-wordfreq$ rustc --edition 2024 wordfreq-qwen2.5-coder-1.5b.rs -o wordfreq-qwen2.5-coder-1.5b-debug
+rustc --edition 2024 wordfreq-qwen2.5-coder-1.5b.rs -o wordfreq-qwen2.5-coder-1.5b-debug
 error: invalid character '.' in crate name: `wordfreq_qwen2.5_coder_1.5b`
   |
   = note: crate names may only contain alphanumeric characters or underscores
@@ -84,19 +84,4 @@ error: invalid suffix `u` for number literal
 
 error: aborting due to 3 previous errors; 1 warning emitted
 
-vince@rechenknecht:~/projects/c2rust/results-wordfreq$ rustc --edition 2024 wordfreq-qwen2.5-coder-1.5b.rs -o wordfreq-qwen2.5-coder-1.5b-debug
-error: invalid character '.' in crate name: `wordfreq_qwen2.5_coder_1.5b`
-  |
-  = note: crate names may only contain alphanumeric characters or underscores
-  = help: you might have meant to use `--crate-name=wordfreq_qwen2_5_coder_1_5b`
 
-error: aborting due to 1 previous error
-
-vince@rechenknecht:~/projects/c2rust/results-wordfreq$ 
-vince@rechenknecht:~/projects/c2rust/results-wordfreq$ rustc --edition 2024 -O wordfreq-qwen2.5-coder-1.5b.rs -o wordfreq-qwen2.5-coder-1.5b-debug
-error: invalid character '.' in crate name: `wordfreq_qwen2.5_coder_1.5b`
-  |
-  = note: crate names may only contain alphanumeric characters or underscores
-  = help: you might have meant to use `--crate-name=wordfreq_qwen2_5_coder_1_5b`
-
-error: aborting due to 1 previous error

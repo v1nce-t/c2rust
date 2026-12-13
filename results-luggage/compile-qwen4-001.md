@@ -1,7 +1,4 @@
-rustc --edition 2024 results-luggage/luggage-qwen4.rs results-luggage/luggage-qwen4-debug
-error: multiple input filenames provided (first two filenames are `results-luggage/luggage-qwen4.rs` and `results-luggage/luggage-qwen4-debug`)
-
-vince@rechenknecht:~/projects/c2rust$ rustc --edition 2024 results-luggage/luggage-qwen4.rs -o results-luggage/luggage-qwen4-debug
+rustc --edition 2024 results-luggage/luggage-qwen4.rs -o results-luggage/luggage-qwen4-debug
 error[E0308]: mismatched types
   --> results-luggage/luggage-qwen4.rs:72:27
    |
